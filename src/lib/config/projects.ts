@@ -22,6 +22,22 @@ export const projectRegistry: Record<string, ProjectConfig> = {
 			color: '#6366f1',
 			status: 'active'
 		}
+	},
+	'genshin/WishHistory': {
+		id: 'genshin/WishHistory',
+		name: 'Wish History',
+		description: 'Genshin Impact wish banner history tracker',
+		path: '/genshin/WishHistory',
+		dbPrefix: 'genshin_wishHistory_',
+		features: {
+			auth: false,
+			analytics: true,
+			backgroundWorkers: false
+		},
+		meta: {
+			color: '#c4a44e',
+			status: 'active'
+		}
 	}
 };
 

@@ -1,0 +1,19 @@
+FROM oven/bun:1-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json bun.lock* ./
+
+# Install dependencies
+RUN bun install --frozen-lockfile --production
+
+# Copy worker source code
+COPY workers/ ./workers/
+COPY convex/ ./convex/
+
+# Copy shared types
+COPY src/lib/types/ ./src/lib/types/
+
+# Default command
+CMD ["bun", "run", "workers/shared/index.ts"]

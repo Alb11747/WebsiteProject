@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.web
+      target: development
+    volumes:
+      - ../src:/app/src:ro
+      - ../static:/app/static:ro
+    ports:
+      - '5173:5173'
+    environment:
+      - NODE_ENV=development
+    command: ['bun', 'run', 'dev', '--host', '0.0.0.0']
+
+  worker-games-fun-game:
+    volumes:
+      - ../workers:/app/workers:ro
+    environment:
+      - NODE_ENV=development
+      - SCRAPE_INTERVAL_MS=60000
